@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webhook Payload Diff Tester</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header>
+  <h1>Webhook Payload Diff Tester</h1>
+  <p class="sub">Paste two JSON payloads. Get a structural diff with JSON-path addresses, array index alignment, and a copyable changelog. Everything runs locally in your browser &mdash; nothing is uploaded.</p>
+</header>
+
+<main>
+  <section class="inputs">
+    <div class="pane">
+      <label for="before">Before / Provider A</label>
+      <textarea id="before" spellcheck="false" placeholder='{"id": 1, "status": "ok"}'></textarea>
+    </div>
+    <div class="pane">
+      <label for="after">After / Provider B</label>
+      <textarea id="after" spellcheck="false" placeholder='{"id": 1, "status": "failed"}'></textarea>
+    </div>
+  </section>
+
+  <section class="controls">
+    <button id="diffBtn" type="button">Diff payloads</button>
+    <button id="sampleBtn" type="button" class="ghost">Load sample</button>
+    <button id="clearBtn" type="button" class="ghost">Clear</button>
+    <label class="toggle">
+      <input type="checkbox" id="breakingOnly">
+      Breaking changes only
+    </label>
+  </section>
+
+  <p id="error" class="error" role="alert" hidden></p>
+
+  <section id="results" class="results" hidden>
+    <div class="summary-bar" id="summaryBar"></div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Structural changes</h2>
+        <ul id="structural" class="list"></ul>
+      </div>
+      <div class="card">
+        <h2>Changed leaf values</h2>
+        <ul id="leaves" class="list"></ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Changelog</h2>
+        <button id="copyBtn" type="button" class="ghost small">Copy</button>
+      </div>
+      <pre id="changelog" class="changelog"></pre>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Offline tool. No network calls. Parsing and diffing happen in this page.</p>
+</footer>
+
+<script src="assets/logic.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
